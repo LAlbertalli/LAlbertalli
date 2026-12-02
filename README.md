@@ -53,6 +53,17 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 
 <!-- START_WRITINGS -->
 
+**Understanding and delegation**
+<img src="images/Gemini_Generated_Image_speg6ispeg6ispeg.jpeg" align="right" width="250" alt="Understanding and delegation" />
+ 
+>Anthropic’s Python-to-Rust Messages API write-up got plenty of applause last week, yet most of the mechanics are standard migration practice. Shadowing traffic, replaying model outputs to isolate nondeterminism, and fingerprinting diffs without reading payload text are clever adaptations—but they also show how hard it is to know what a system actually does once generation outpaces human comprehension.
+>​
+>We saw a similar dynamic in the Riemann Hypothesis headlines around Levent Alpöge and Claude: a 17-million-line formalization later compressed to 300,000
+>
+> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/g3Q33kff)
+
+<br clear="right" />
+
 **Google Chemestry**
 <img src="images/watermarked_img_14561053999601922159.jpg" align="right" width="250" alt="Google Chemestry" />
  
@@ -77,17 +88,6 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 >My choice? An STB Velocity 128 powered by the NVIDIA RIVA 128. When it came time to upgrade,
 >
 > 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gYHNYDqk)
-
-<br clear="right" />
-
-**When you get compliments from your agent**
-<img src="images/09270e07-30da-4c86-98fd-a516fcb5b894.jpeg" align="right" width="250" alt="When you get compliments from your agent" />
- 
->Ahhh!!! The bliss you get when your agent flatters you in its thinking traces. "@#thought Aha! Look at what the user just wrote:"  And then, "Let's pause and appreciate how brilliant that idea is!"
->
->Just to say, never delegate your thinking process and product taste to an AI. It was going for the average. I settle for nothing less than brilliance!
->
-> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gHKvzptq)
 
 <br clear="right" />
 

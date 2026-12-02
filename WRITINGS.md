@@ -6,6 +6,17 @@
 
 <!-- START_WRITINGS -->
 
+**Understanding and delegation**
+<img src="images/Gemini_Generated_Image_speg6ispeg6ispeg.jpeg" align="right" width="250" alt="Understanding and delegation" />
+ 
+>Anthropic’s Python-to-Rust Messages API write-up got plenty of applause last week, yet most of the mechanics are standard migration practice. Shadowing traffic, replaying model outputs to isolate nondeterminism, and fingerprinting diffs without reading payload text are clever adaptations—but they also show how hard it is to know what a system actually does once generation outpaces human comprehension.
+>​
+>We saw a similar dynamic in the Riemann Hypothesis headlines around Levent Alpöge and Claude: a 17-million-line formalization later compressed to 300,000
+>
+> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/g3Q33kff)
+
+<br clear="right" />
+
 **Google Chemestry**
 <img src="images/watermarked_img_14561053999601922159.jpg" align="right" width="250" alt="Google Chemestry" />
  
