@@ -6,6 +6,24 @@
 
 <!-- START_WRITINGS -->
 
+**AI Support Slop**
+<img src="Downloads/Gemini_Generated_Image.jpeg" align="right" width="250" alt="AI Support Slop" />
+ 
+>Two different apps.
+>Two simple issues that a human used to fix in under 2 minutes.
+>​
+>Both times, I had to go to war with an AI chatbot first.
+>​
+>It couldn’t solve my problem. 
+>It didn’t have the right tools.
+>And yet, it stubbornly refused to admit defeat and hand me off to a human.
+>​
+>When I finally broke through the bot's defenses, a real person fixed both issues in less than 120 seconds.
+>
+> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gS4Pqict)
+
+<br clear="right" />
+
 **Understanding and delegation**
 <img src="images/Gemini_Generated_Image_speg6ispeg6ispeg.jpeg" align="right" width="250" alt="Understanding and delegation" />
  

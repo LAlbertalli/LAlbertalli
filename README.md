@@ -53,6 +53,24 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 
 <!-- START_WRITINGS -->
 
+**AI Support Slop**
+<img src="Downloads/Gemini_Generated_Image.jpeg" align="right" width="250" alt="AI Support Slop" />
+ 
+>Two different apps.
+>Two simple issues that a human used to fix in under 2 minutes.
+>​
+>Both times, I had to go to war with an AI chatbot first.
+>​
+>It couldn’t solve my problem. 
+>It didn’t have the right tools.
+>And yet, it stubbornly refused to admit defeat and hand me off to a human.
+>​
+>When I finally broke through the bot's defenses, a real person fixed both issues in less than 120 seconds.
+>
+> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gS4Pqict)
+
+<br clear="right" />
+
 **Understanding and delegation**
 <img src="images/Gemini_Generated_Image_speg6ispeg6ispeg.jpeg" align="right" width="250" alt="Understanding and delegation" />
  
@@ -77,17 +95,6 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 >• Mid-tier: Argon (Element #18)
 >
 > 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gb-Swq5f)
-
-<br clear="right" />
-
-**3DFx vs. Nvidia then and now**
-<img src="images/watermarked_img_9920986857816563627.jpg" align="right" width="250" alt="3DFx vs. Nvidia then and now" />
- 
->The biggest threat to a hardware monopoly isn't a faster chip. It’s an abstraction layer.
->When I was in high school building my first gaming rig, the obvious choice for a 3D accelerator was the 3dfx Voodoo. It ran in parallel to your regular 2D graphics card, and every single one of my classmates wanted one.
->My choice? An STB Velocity 128 powered by the NVIDIA RIVA 128. When it came time to upgrade,
->
-> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gYHNYDqk)
 
 <br clear="right" />
 
