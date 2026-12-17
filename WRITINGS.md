@@ -7,7 +7,7 @@
 <!-- START_WRITINGS -->
 
 **AI Support Slop**
-<img src="Downloads/Gemini_Generated_Image.jpeg" align="right" width="250" alt="AI Support Slop" />
+<img src="images/Gemini_Generated_Image.jpeg" align="right" width="250" alt="AI Support Slop" />
  
 >Two different apps.
 >Two simple issues that a human used to fix in under 2 minutes.
