@@ -33,6 +33,226 @@ START_MARKER = "<!-- START_WRITINGS -->"
 END_MARKER = "<!-- END_MARKER_WRITINGS -->"
 
 
+DEFAULT_SNIPPET_MAX_CHARS = 480
+
+# Unicode Mathematical Alphanumeric Symbols -> (base_codepoint, length, style)
+_UNICODE_STYLE_RANGES = (
+    # Serif Bold
+    (0x1D400, 26, ord("A"), "bold"),
+    (0x1D41A, 26, ord("a"), "bold"),
+    (0x1D7CE, 10, ord("0"), "bold"),
+    # Serif Italic
+    (0x1D434, 26, ord("A"), "italic"),
+    (0x1D44E, 26, ord("a"), "italic"),
+    # Serif Bold Italic
+    (0x1D468, 26, ord("A"), "bold_italic"),
+    (0x1D482, 26, ord("a"), "bold_italic"),
+    # Sans-serif Bold
+    (0x1D5D4, 26, ord("A"), "bold"),
+    (0x1D5EE, 26, ord("a"), "bold"),
+    (0x1D7EC, 10, ord("0"), "bold"),
+    # Sans-serif Italic
+    (0x1D608, 26, ord("A"), "italic"),
+    (0x1D622, 26, ord("a"), "italic"),
+    # Sans-serif Bold Italic
+    (0x1D63C, 26, ord("A"), "bold_italic"),
+    (0x1D656, 26, ord("a"), "bold_italic"),
+    # Monospace
+    (0x1D670, 26, ord("A"), "code"),
+    (0x1D68A, 26, ord("a"), "code"),
+    (0x1D7F6, 10, ord("0"), "code"),
+)
+
+_STYLE_MARKERS = {
+    "bold": "**",
+    "italic": "*",
+    "bold_italic": "***",
+    "code": "`",
+}
+
+
+def _decode_styled_char(ch):
+    """Map a Unicode-styled char (e.g. Polypost/LinkedIn) to (ascii_char, style)."""
+    cp = ord(ch)
+    # Planck constant exception used for mathematical italic lowercase 'h'
+    if cp == 0x210E:
+        return "h", "italic"
+    for start, length, base_ascii, style in _UNICODE_STYLE_RANGES:
+        if start <= cp < start + length:
+            return chr(base_ascii + (cp - start)), style
+    return ch, None
+
+
+def _convert_unicode_line_to_md(line):
+    """Convert Unicode bold/italic/bold-italic/monospace runs in one line to Markdown."""
+    decoded = [_decode_styled_char(ch) for ch in line]
+    if not any(style for _, style in decoded):
+        return line
+
+    # Bridge spaces and simple inline punctuation (%, -, ', ’) between same-style runs
+    # so e.g. "𝗥𝗲𝘄𝗮𝗿𝗱 𝗛𝗮𝗰𝗸𝗶𝗻𝗴" becomes "**Reward Hacking**" instead of "**Reward** **Hacking**".
+    # For monospace code spans, also bridge '_' and ',' (e.g. list_screens, create_screen(x, y)).
+    bridge_chars = set(" \t%-’'_,")
+    n = len(decoded)
+    i = 0
+    while i < n:
+        if decoded[i][1] is None and decoded[i][0] in bridge_chars:
+            j = i
+            while j < n and decoded[j][1] is None and decoded[j][0] in bridge_chars:
+                j += 1
+            prev_style = decoded[i - 1][1] if i > 0 else None
+            next_style = decoded[j][1] if j < n else None
+            if prev_style and prev_style == next_style:
+                span = "".join(decoded[k][0] for k in range(i, j))
+                if prev_style == "code" or not any(c in span for c in "_,"):
+                    for k in range(i, j):
+                        decoded[k] = (decoded[k][0], prev_style)
+            i = j
+        else:
+            i += 1
+
+    # Emit Markdown tokens, keeping leading/trailing spaces outside markers
+    parts = []
+    i = 0
+    while i < n:
+        style = decoded[i][1]
+        j = i
+        while j < n and decoded[j][1] == style:
+            j += 1
+        chunk = "".join(ch for ch, _ in decoded[i:j])
+        if style is None:
+            parts.append(chunk)
+        else:
+            marker = _STYLE_MARKERS[style]
+            stripped = chunk.strip(" \t")
+            if not stripped:
+                parts.append(chunk)
+            else:
+                lead_len = len(chunk) - len(chunk.lstrip(" \t"))
+                trail_len = len(chunk) - len(chunk.rstrip(" \t"))
+                lead = chunk[:lead_len]
+                trail = chunk[len(chunk) - trail_len :] if trail_len else ""
+                parts.append(f"{lead}{marker}{stripped}{marker}{trail}")
+        i = j
+
+    return "".join(parts)
+
+
+def normalize_linkedin_text(raw_text):
+    """Normalize LinkedIn post text into clean minimal Markdown.
+
+    - Strips zero-width spaces (\\u200b) used by LinkedIn for blank lines.
+    - Converts Unicode bold/italic/bold-italic/monospace (e.g. Polypost) to Markdown.
+    - Converts Unicode bullets (•) at line starts to '- '.
+    - Collapses runs of 3+ newlines into 2 newlines.
+    """
+    text = raw_text.replace("\r\n", "\n").replace("\r", "\n").replace("\u200b", "")
+    lines = []
+    for line in text.split("\n"):
+        if not line.strip():
+            lines.append("")
+            continue
+        # Convert bullet points at line start
+        line = re.sub(r"^(\s*)•\s*", r"\1- ", line)
+        line = _convert_unicode_line_to_md(line)
+        lines.append(line.rstrip())
+
+    normalized = "\n".join(lines)
+    normalized = re.sub(r"\n{3,}", "\n\n", normalized)
+    return normalized.strip()
+
+
+_ABBREV_RE = re.compile(r"\b(?:e\.g|i\.e|vs|mr|mrs|ms|dr|prof|sr|jr|st|etc|u\.s)\.$", re.IGNORECASE)
+_SENTENCE_END_RE = re.compile(r'([.!?]+["”’\')]*)')
+
+
+def _find_sentence_ends_in_line(line):
+    """Return list of end offsets (exclusive) for sentences in a single line."""
+    ends = []
+    for match in _SENTENCE_END_RE.finditer(line):
+        end = match.end()
+        punct = match.group(1)
+        # Require end-of-line or whitespace after sentence-ending punctuation
+        if end < len(line) and not line[end].isspace():
+            continue
+        # Skip numbered list markers like "1." at line start
+        prefix = line[:end].strip()
+        if re.fullmatch(r"\d+\.", prefix):
+            continue
+        # Skip common abbreviations
+        if punct.startswith(".") and _ABBREV_RE.search(prefix):
+            continue
+        ends.append(end)
+    return ends
+
+
+def _has_balanced_markdown(text):
+    """Return True if inline Markdown tokens (** / * / ` / [...](...)) are balanced."""
+    if text.count("`") % 2 != 0:
+        return False
+    # Remove code spans before checking emphasis
+    no_code = re.sub(r"`[^`]*`", "", text)
+    if no_code.count("**") % 2 != 0:
+        return False
+    no_bold = no_code.replace("**", "")
+    # Ignore standalone list bullets like "* " at line start
+    no_bullets = re.sub(r"(?m)^\s*\*\s+", "", no_bold)
+    if no_bullets.count("*") % 2 != 0:
+        return False
+    # Basic link bracket balance check
+    if no_code.count("[") != no_code.count("]"):
+        return False
+    return True
+
+
+def build_snippet(text, max_chars=DEFAULT_SNIPPET_MAX_CHARS):
+    """Build a snippet from full post Markdown without trailing '...'.
+
+    Rules:
+    - Target at most max_chars characters, cutting at a sentence end.
+    - Never cut inside an unclosed inline Markdown span.
+    - Avoid leaving a single orphan sentence after a newline; in that case,
+      step back to the end of the previous line.
+    """
+    text = text.strip()
+    if len(text) <= max_chars:
+        return text
+
+    lines = text.split("\n")
+    boundaries = []  # (abs_end, line_idx, sent_idx_in_line)
+    offset = 0
+
+    for line_idx, line in enumerate(lines):
+        if line.strip():
+            sent_ends = _find_sentence_ends_in_line(line)
+            for sent_idx, rel_end in enumerate(sent_ends):
+                boundaries.append((offset + rel_end, line_idx, sent_idx))
+        offset += len(line) + 1  # +1 for '\n'
+
+    # Keep only boundaries within max_chars that leave balanced Markdown
+    candidates = [
+        b for b in boundaries
+        if b[0] <= max_chars and _has_balanced_markdown(text[: b[0]])
+    ]
+
+    if not candidates:
+        # Fallback: take first balanced boundary, or full first line
+        for b in boundaries:
+            if _has_balanced_markdown(text[: b[0]]):
+                return text[: b[0]].strip()
+        return lines[0].strip()
+
+    chosen_end, chosen_line, chosen_sent = candidates[-1]
+
+    # Rule: don't leave a single sentence after a newline -> cut one line earlier
+    if chosen_line > 0 and chosen_sent == 0:
+        prev_candidates = [b for b in candidates if b[1] < chosen_line]
+        if prev_candidates:
+            chosen_end = prev_candidates[-1][0]
+
+    return text[:chosen_end].strip()
+
+
 def format_post_markdown(post):
     """Format a single post object into Markdown matching the template."""
     title = post.get("title", "").strip()
@@ -40,9 +260,10 @@ def format_post_markdown(post):
     alt = post.get("alt") or title
     link = post.get("link", "").strip()
     raw_text = post.get("text", "").strip()
+    snippet_text = build_snippet(raw_text)
 
     # Format text blockquote lines
-    lines = raw_text.splitlines()
+    lines = snippet_text.splitlines()
     quoted_lines = []
     for line in lines:
         if line.strip():
@@ -366,6 +587,7 @@ def add_interactive_post(auto_image=False, auto_git=False):
 
     print("\n4. Post Text:")
     text = get_multiline_input("Paste or type the text of your LinkedIn post below:")
+    text = normalize_linkedin_text(text)
 
     new_post = {
         "title": title,

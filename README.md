@@ -58,14 +58,16 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
  
 >Two different apps.
 >Two simple issues that a human used to fix in under 2 minutes.
->​
+>
 >Both times, I had to go to war with an AI chatbot first.
->​
->It couldn’t solve my problem. 
+>
+>It couldn’t solve my problem.
 >It didn’t have the right tools.
 >And yet, it stubbornly refused to admit defeat and hand me off to a human.
->​
+>
 >When I finally broke through the bot's defenses, a real person fixed both issues in less than 120 seconds.
+>
+>You might read this and think I’m an AI skeptic. I’m not.
 >
 > 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gS4Pqict)
 
@@ -75,8 +77,6 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 <img src="images/Gemini_Generated_Image_speg6ispeg6ispeg.jpeg" align="right" width="250" alt="Understanding and delegation" />
  
 >Anthropic’s Python-to-Rust Messages API write-up got plenty of applause last week, yet most of the mechanics are standard migration practice. Shadowing traffic, replaying model outputs to isolate nondeterminism, and fingerprinting diffs without reading payload text are clever adaptations—but they also show how hard it is to know what a system actually does once generation outpaces human comprehension.
->​
->We saw a similar dynamic in the Riemann Hypothesis headlines around Levent Alpöge and Claude: a 17-million-line formalization later compressed to 300,000
 >
 > 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/g3Q33kff)
 
@@ -86,13 +86,18 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 <img src="images/watermarked_img_14561053999601922159.jpg" align="right" width="250" alt="Google Chemestry" />
  
 >Someone needs to send the Gemini marketing team a link to the Periodic Table.
->​
+>
 >With Gemini 4 Hydrogen rounding out the lineup alongside Carbon and Argon, Google’s naming convention looks sleek on a launch slide.
->​
+>
 >Until you spend five minutes thinking about the actual chemistry:
->​
->• Flagship: Carbon (Element #6)
->• Mid-tier: Argon (Element #18)
+>
+>- Flagship: Carbon (Element #6)
+>- Mid-tier: Argon (Element #18)
+>- Fast: Hydrogen (Element #1)
+>
+>I’ve been trying to reverse-engineer the logic all morning.
+>
+>Alphabetical order? No (C, A, H).
 >
 > 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gb-Swq5f)
 
