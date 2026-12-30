@@ -53,6 +53,18 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 
 <!-- START_WRITINGS -->
 
+**AI and the story of a broken job market**
+
+>I keep getting rejected for roles that match my background, then watch those same openings sit unfilled for months.
+>
+>Derek Thompson just wrote about why nobody can find a new job right now. He brings real research to what we all feel: AI applications are jamming hiring signals and freezing the US labor market like Antarctica.
+>
+>His piece captures the applicant side, yet misses two forces breaking hiring from the inside.
+>
+> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gS92m7TG)
+
+<br clear="right" />
+
 **AI Support Slop**
 <img src="images/Gemini_Generated_Image.jpeg" align="right" width="250" alt="AI Support Slop" />
  
@@ -79,27 +91,6 @@ While my day-to-day focus is on product leadership and strategy, I remain a buil
 >Anthropic’s Python-to-Rust Messages API write-up got plenty of applause last week, yet most of the mechanics are standard migration practice. Shadowing traffic, replaying model outputs to isolate nondeterminism, and fingerprinting diffs without reading payload text are clever adaptations—but they also show how hard it is to know what a system actually does once generation outpaces human comprehension.
 >
 > 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/g3Q33kff)
-
-<br clear="right" />
-
-**Google Chemestry**
-<img src="images/watermarked_img_14561053999601922159.jpg" align="right" width="250" alt="Google Chemestry" />
- 
->Someone needs to send the Gemini marketing team a link to the Periodic Table.
->
->With Gemini 4 Hydrogen rounding out the lineup alongside Carbon and Argon, Google’s naming convention looks sleek on a launch slide.
->
->Until you spend five minutes thinking about the actual chemistry:
->
->- Flagship: Carbon (Element #6)
->- Mid-tier: Argon (Element #18)
->- Fast: Hydrogen (Element #1)
->
->I’ve been trying to reverse-engineer the logic all morning.
->
->Alphabetical order? No (C, A, H).
->
-> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gb-Swq5f)
 
 <br clear="right" />
 

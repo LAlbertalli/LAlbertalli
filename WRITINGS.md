@@ -6,6 +6,18 @@
 
 <!-- START_WRITINGS -->
 
+**AI and the story of a broken job market**
+
+>I keep getting rejected for roles that match my background, then watch those same openings sit unfilled for months.
+>
+>Derek Thompson just wrote about why nobody can find a new job right now. He brings real research to what we all feel: AI applications are jamming hiring signals and freezing the US labor market like Antarctica.
+>
+>His piece captures the applicant side, yet misses two forces breaking hiring from the inside.
+>
+> 🔗 [Read the full post on LinkedIn](https://lnkd.in/p/gS92m7TG)
+
+<br clear="right" />
+
 **AI Support Slop**
 <img src="images/Gemini_Generated_Image.jpeg" align="right" width="250" alt="AI Support Slop" />
  
